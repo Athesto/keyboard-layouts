@@ -1,3 +1,5 @@
+#!/usr/bin/env pwsh
+
 docker run --rm -it `
   --volume "${PSScriptRoot}:/srv/jekyll" `
   --publish 127.0.0.1:4000:4000 `

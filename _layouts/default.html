@@ -24,15 +24,27 @@
     }
     #readme h1 { max-width: 24ch; }
     #readme h2 { margin-top: 2.5rem; }
-    .downloads { display: flex; gap: .75rem; flex-wrap: wrap; }
-    .downloads a[role="button"] { margin: 0; }
+    .downloads { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    #readme .download-button {
+      display: inline-block;
+      padding: .45rem .8rem;
+      border-radius: var(--pico-border-radius);
+      background: var(--pico-primary-background);
+      color: var(--pico-primary-inverse);
+      text-decoration: none;
+    }
+    #readme .download-button:hover { background: var(--pico-primary-hover-background); }
     .image-scroll, .table-scroll { overflow-x: auto; }
     #readme img { display: block; max-width: 100%; height: auto; border-radius: var(--pico-border-radius); }
+    #readme .badges { display: flex; justify-content: center; align-items: center; gap: .35rem; flex-wrap: wrap; }
+    #readme .badges img { display: inline-block; max-width: none; border-radius: 0; }
+    #readme .stars-badge { margin-inline-start: .4rem; }
+    #readme summary img { display: inline-block; vertical-align: middle; margin-inline-end: .25em; }
     .note, footer { font-size: .85rem; color: var(--pico-muted-color); }
     .snippet { border: 1px solid var(--pico-muted-border-color); border-radius: var(--pico-border-radius); overflow: hidden; margin-bottom: var(--pico-spacing); background: var(--pico-code-background-color); }
     .snippet-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .4rem .8rem; font-size: .8rem; color: var(--pico-muted-color); }
     .copy-button { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .5rem; margin: 0; width: auto; font-size: .8rem; }
-    #readme > h1 + p { max-width: 65ch; font-size: 1.15rem; }
+    #readme > h1 + p { max-width: 65ch; font-size: .9rem; }
     #readme > hr:last-of-type + p:last-child { font-size: .85rem; color: #596277; }
     #readme table { display: block; overflow-x: auto; }
     .snippet-header { margin-top: 1rem; border: 1px solid #dce1ea; border-bottom: 0; border-radius: 8px 8px 0 0; }
@@ -51,14 +63,17 @@
 (() => {
   const content = document.getElementById('readme');
   const icon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
-  const downloads = [...content.querySelectorAll('p')].find(p =>
-    p.querySelector('a') && [...p.childNodes].every(n =>
-      n.nodeName === 'A' || (n.nodeType === 3 && !n.textContent.trim())));
-  downloads?.classList.add('downloads');
-  downloads?.querySelectorAll('a').forEach((a, i) => {
-    a.setAttribute('role', 'button');
-    a.className = i ? 'button secondary outline' : 'button primary';
-  });
+  const downloads = content.querySelector(':scope > p > a[href="#linux-setup"]')?.parentElement;
+  if (downloads) {
+    downloads.classList.add('downloads');
+    const downloadUrls = new Set([...downloads.querySelectorAll('a:not([href^="#"])')].map(link => link.href));
+    content.querySelectorAll('a[href]').forEach(link => {
+      if (downloadUrls.has(link.href)) link.classList.add('download-button');
+    });
+    for (const node of [...downloads.childNodes]) {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === '·') node.remove();
+    }
+  }
   const repo = content.dataset.repository;
   content.querySelectorAll('a[href]').forEach(a => {
     const href = a.getAttribute('href');
