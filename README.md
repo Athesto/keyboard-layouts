@@ -4,25 +4,29 @@ Type ñ, á, and ç on a US keyboard while keeping quotes and punctuation
 on their usual keys. Use the right Alt key (AltGr) on Windows and Linux,
 or Option on macOS. For example, **AltGr + A → á**.
 
-<p class="badges" align="center">
-  <a class="stars-badge" href="https://github.com/Athesto/keyboard-layouts/stargazers">
-    <img src="https://img.shields.io/github/stars/Athesto/keyboard-layouts?style=flat&amp;logo=github&amp;color=gold" alt="GitHub stars">
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-A31F34" alt="MIT License">
-  </a>
-  <img src="https://img.shields.io/badge/Supported%20platforms-555" alt="Supported platforms">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/windows8/windows8-original.svg" alt="Windows" width="18" height="18">
-  <img src="https://cdn.simpleicons.org/apple/808080" alt="macOS" width="18" height="18">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="Linux" width="18" height="18">
-</p>
+![Supported platforms][support-badge]
+<img
+  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/windows8/windows8-original.svg"
+  alt="Windows" width="18" height="18">
+<img
+  src="https://cdn.simpleicons.org/apple/808080"
+  alt="macOS" width="18" height="18">
+<img
+  src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linux/linux-original.svg"
+  alt="Linux" width="18" height="18">
+<span class="repository-badges" markdown="1">
+[![MIT License][license-badge]](LICENSE) [![GitHub stars][gh]][stargazers]
+</span>
+{: .badges}
 
 ![US International keyboard layout overview](pictures/keyboard-preview.svg)
 
 For all four character levels on every key, see the
 [complete keyboard layout](pictures/us-intl-altgr.png).
 
-[Download Windows installer][releases] · [Download macOS layout file][mac-download] · [Linux setup](#linux-setup)
+[Download Windows installer][releases] ·
+[Download macOS layout file][mac-download] ·
+[Linux setup](#linux-setup)
 
 
 ## Features
@@ -78,9 +82,9 @@ keystrokes through an external application.
 
 | Platform | Where the layout lives |
 | --- | --- |
-| Windows | The MSI installs a keyboard layout DLL in the system folder and registers it under `HKLM`. |
+| Windows | The MSI puts the DLL in the system folder and registers it under `HKLM`. |
 | macOS | Input Sources loads the `.keylayout` file from `~/Library/Keyboard Layouts`. |
-| Linux | Keyboard settings select the existing XKB variant `us(altgr-intl)` on systems that include it. |
+| Linux | Keyboard settings select the XKB variant `us(altgr-intl)` where available. |
 
 ### Resource usage
 
@@ -96,7 +100,11 @@ consuming CPU or RAM.
 Select your operating system to view the installation instructions.
 
 <details markdown="1">
-<summary><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/windows8/windows8-original.svg" alt="" width="18" height="18"> Windows</summary>
+<summary>
+  <img
+    src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/windows8/windows8-original.svg"
+    alt="" width="18" height="18"> Windows
+</summary>
 
 Download and run the MSI installer for your system: **x64** or **x86**.
 
@@ -119,7 +127,11 @@ For more information, see the [Windows guide][windows-guide].
 </details>
 
 <details markdown="1">
-<summary><img src="https://cdn.simpleicons.org/apple/808080" alt="" width="18" height="18"> macOS</summary>
+<summary>
+  <img
+    src="https://cdn.simpleicons.org/apple/808080"
+    alt="" width="18" height="18"> macOS
+</summary>
 
 Run the following command in Terminal:
 
@@ -141,7 +153,11 @@ For manual installation, download the layout file.
 </details>
 
 <details markdown="1">
-<summary id="linux-setup"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="" width="18" height="18"> Linux</summary>
+<summary id="linux-setup">
+  <img
+    src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linux/linux-original.svg"
+    alt="" width="18" height="18"> Linux
+</summary>
 
 The layout is already available through XKB. No additional
 download or installation is required on systems that include it.
@@ -167,14 +183,14 @@ across platforms.
 
 See the [compatibility report][compatibility-report] for details.
 
-<!-- github-only:start -->
+<div class="github-only" markdown="1">
 
 ## Roadmap
 
 - [ ] Add support for the additional key found on ISO keyboards,
       below Tab and to the left of 1.
 
-<!-- github-only:end -->
+</div>
 
 ## Acknowledgments
 
@@ -203,10 +219,14 @@ See the [LICENSE](LICENSE) file for details.
 </p>
 
 [releases]: https://github.com/Athesto/keyboard-layouts/releases
+[stargazers]: https://github.com/Athesto/keyboard-layouts/stargazers
+[gh]: https://img.shields.io/github/stars/Athesto/keyboard-layouts?logo=github&color=gold
+[license-badge]: https://img.shields.io/badge/License-MIT-A31F34
+[support-badge]: https://img.shields.io/badge/Supported%20platforms-555
 [mac-download]: https://athesto.github.io/keyboard-layouts/mac/us-intl-altgr.keylayout
 [windows-guide]: https://github.com/Athesto/keyboard-layouts/blob/main/windows/README.md
 [linux-guide]: https://github.com/Athesto/keyboard-layouts/blob/main/linux/README.md
-[compatibility-report]: https://github.com/Athesto/keyboard-layouts/blob/main/linux/COMPARISON.md
+[compatibility-report]: linux/COMPARISON.md
 [mac-original]: https://github.com/xv0x7c0/osx-us-altgr-intl
 [xkeyboard-config]: https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config
 [mac-reference]: https://www.twam.info/hardware/us-international-on-os-x
