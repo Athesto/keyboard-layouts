@@ -20,7 +20,7 @@ $helpText = @"
 Usage: ./$program [command] [-Port <port>]
 
 Commands:
-  serve           Serve the site locally (default port: 4000)
+  serve           Serve the site with live reload (default port: 4000)
 
 Options:
   --help, -Help   Show this help
@@ -37,38 +37,14 @@ Examples:
 function Invoke-Serve {
     param([int]$Port)
 
-    $url = "http://127.0.0.1:$Port/"
-    $pythonCommands = Get-Command -Name py, python3, python -CommandType Application -ErrorAction SilentlyContinue
-
-    foreach ($python in $pythonCommands) {
-        $launcherArgs = @()
-        if ($python.Name -in 'py', 'py.exe') {
-            $launcherArgs = @('-3')
-        }
-
-        $version = & $python.Source @launcherArgs --version 2>$null
-        if ($LASTEXITCODE -eq 0 -and $version -match '^Python 3\.') {
-            Write-Host "Preview (Python): $url"
-            & $python.Source @launcherArgs -m http.server $Port --bind 127.0.0.1 --directory $PSScriptRoot
-            return
-        }
+    $pipx = Get-Command -Name pipx -CommandType Application -ErrorAction SilentlyContinue
+    if (-not $pipx) {
+        throw 'Install pipx and make sure it is on PATH to run the preview.'
     }
 
-    $docker = Get-Command -Name docker -CommandType Application -ErrorAction SilentlyContinue
-    if (-not $docker) {
-        throw 'Install Python 3 or Docker to run the preview.'
-    }
-
-    # Bind to all container interfaces so Docker can forward the loopback port.
-    $dockerArgs = @(
-        'run', '--rm', '--init'
-        '--publish', "127.0.0.1:${Port}:8000"
-        '--volume', "${PSScriptRoot}:/preview:ro"
-        'python:3-alpine'
-        'python', '-m', 'http.server', '8000', '--bind', '0.0.0.0', '--directory', '/preview'
-    )
-    Write-Host "Preview (Docker): $url"
-    & $docker.Source @dockerArgs
+    Write-Host "Preview: http://127.0.0.1:$Port/"
+     #& $pipx.Source run livereload --host 127.0.0.1 --port $Port --wait 2 $PSScriptRoot
+    & $pipx.Source run livereload --host 127.0.0.1 --port $Port
 }
 
 #------------------------------------------------------------------------------

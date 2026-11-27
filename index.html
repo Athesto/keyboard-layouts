@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>US Keyboard Layout for Spanish and Portuguese</title>
+  <title>Project README</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css"
     integrity="sha384-L1dWfspMTHU/ApYnFiMz2QID/PlP1xCW9visvBdbEkOLkSSWsP6ZJWhPw6apiXxU" crossorigin="anonymous">
   <style>
@@ -18,7 +18,10 @@
     #readme > h1 + p { max-width: 65ch; font-size: .82rem; color: var(--pico-muted-color); }
     #readme table { display: block; overflow-x: auto; }
     .badge, .badge p, .downloads { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
-    .badge p, .downloads p, .download-button p { margin: 0; } .repository-badges { margin-inline-start: auto; }
+    .badge p, .downloads p, .download-button p { margin: 0; }
+    .repository-badges { margin-inline-start: auto; }
+    summary h4 { display: inline; font: inherit; }
+    .platform-icons img, summary img { width: 18px; height: 18px; vertical-align: middle; }
     .download-button a { display: inline-block; padding: .45rem .8rem; border-radius: var(--pico-border-radius);
       background: var(--pico-primary-background); color: var(--pico-primary-inverse); text-decoration: none; }
     .download-button a:hover { background: var(--pico-primary-hover-background); color: var(--pico-primary-inverse); }
@@ -42,7 +45,7 @@
 (async () => {
   const theme = document.querySelector('#theme');
   const root = document.documentElement;
-  const themeKey = 'keyboard-layouts-theme';
+  const themeKey = `readme-theme:${new URL('.', document.baseURI).pathname}`;
   try { theme.value = localStorage.getItem(themeKey) ?? ''; } catch {}
   function applyTheme() {
     if (theme.value) root.dataset.theme = theme.value;
@@ -56,7 +59,7 @@
   theme.hidden = false;
   const readme = document.querySelector('#readme');
   try {
-    const response = await fetch('./README.md');
+    const response = await fetch('./README.md', { cache: 'no-store' });
     if (!response.ok) throw new Error('README request failed');
     const html = marked.parse(await response.text(), { gfm: true });
     const content = DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true });
@@ -69,11 +72,6 @@
   document.title = readme.querySelector('h1')?.textContent ?? document.title;
   for (const heading of readme.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
     heading.id ||= heading.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-');
-  }
-  for (const link of readme.querySelectorAll('a[href]')) {
-    const href = link.getAttribute('href');
-    if (!/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(href) && /\.md(?:[?#]|$)/i.test(href))
-      link.href = new URL(href, 'https://github.com/Athesto/keyboard-layouts/blob/main/').href;
   }
   for (const code of readme.querySelectorAll('pre > code')) {
     const button = document.createElement('button');
