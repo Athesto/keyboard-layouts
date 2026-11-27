@@ -4,7 +4,9 @@ Type ñ, á, and ç on a US keyboard while keeping quotes and punctuation
 on their usual keys. Use the right Alt key (AltGr) on Windows and Linux,
 or Option on macOS. For example, **AltGr + A → á**.
 
-![Supported platforms][support-badge]
+<div class="badge">
+
+<img src="https://img.shields.io/badge/Supported%20platforms-555" alt="Supported platforms">
 <img
   src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/windows8/windows8-original.svg"
   alt="Windows" width="18" height="18">
@@ -14,19 +16,38 @@ or Option on macOS. For example, **AltGr + A → á**.
 <img
   src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linux/linux-original.svg"
   alt="Linux" width="18" height="18">
-<span class="repository-badges" markdown="1">
-[![MIT License][license-badge]](LICENSE) [![GitHub stars][gh]][stargazers]
-</span>
-{: .badges}
+
+<div class="repository-badges">
+
+[![MIT License](https://img.shields.io/badge/License-MIT-A31F34)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Athesto/keyboard-layouts?logo=github&color=gold)](https://github.com/Athesto/keyboard-layouts/stargazers)
+
+</div>
+
+</div>
 
 ![US International keyboard layout overview](pictures/keyboard-preview.svg)
 
 For all four character levels on every key, see the
 [complete keyboard layout](pictures/us-intl-altgr.png).
 
-[Download Windows installer][releases] ·
-[Download macOS layout file][mac-download] ·
+<div class="downloads">
+
+<div class="download-button">
+
+[Download Windows installer](https://github.com/Athesto/keyboard-layouts/releases)
+
+</div>
+
+<div class="download-button">
+
+[Download macOS layout file](https://athesto.github.io/keyboard-layouts/mac/us-intl-altgr.keylayout)
+
+</div>
+
 [Linux setup](#linux-setup)
+
+</div>
 
 
 ## Features
@@ -99,7 +120,7 @@ consuming CPU or RAM.
 
 Select your operating system to view the installation instructions.
 
-<details markdown="1">
+<details>
 <summary>
   <img
     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/windows8/windows8-original.svg"
@@ -108,7 +129,11 @@ Select your operating system to view the installation instructions.
 
 Download and run the MSI installer for your system: **x64** or **x86**.
 
-[Download Windows installer][releases]
+<div class="download-button">
+
+[Download Windows installer](https://github.com/Athesto/keyboard-layouts/releases)
+
+</div>
 
 Add **US International — AltGr dead keys** under English (United States)
 in Windows language settings.
@@ -126,7 +151,7 @@ For more information, see the [Windows guide][windows-guide].
 
 </details>
 
-<details markdown="1">
+<details>
 <summary>
   <img
     src="https://cdn.simpleicons.org/apple/808080"
@@ -148,11 +173,15 @@ When updating, switch to ABC before replacing the file.
 
 For manual installation, download the layout file.
 
-[Download macOS layout file][mac-download]
+<div class="download-button">
+
+[Download macOS layout file](https://athesto.github.io/keyboard-layouts/mac/us-intl-altgr.keylayout)
+
+</div>
 
 </details>
 
-<details markdown="1">
+<details>
 <summary id="linux-setup">
   <img
     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linux/linux-original.svg"
@@ -183,7 +212,7 @@ across platforms.
 
 See the [compatibility report][compatibility-report] for details.
 
-<div class="github-only" markdown="1">
+<div class="only-github">
 
 ## Roadmap
 
@@ -212,18 +241,13 @@ See the [LICENSE](LICENSE) file for details.
 
 ---
 
-<p align="center">
-  <a href="https://github.com/Athesto/keyboard-layouts">Source code</a>
-  ·
-  <a href="https://athesto.github.io/keyboard-layouts/">Project website</a>
-</p>
+<div align="center">
 
-[releases]: https://github.com/Athesto/keyboard-layouts/releases
-[stargazers]: https://github.com/Athesto/keyboard-layouts/stargazers
-[gh]: https://img.shields.io/github/stars/Athesto/keyboard-layouts?logo=github&color=gold
-[license-badge]: https://img.shields.io/badge/License-MIT-A31F34
-[support-badge]: https://img.shields.io/badge/Supported%20platforms-555
-[mac-download]: https://athesto.github.io/keyboard-layouts/mac/us-intl-altgr.keylayout
+[Source code](https://github.com/Athesto/keyboard-layouts) ·
+[Project website](https://athesto.github.io/keyboard-layouts/)
+
+</div>
+
 [windows-guide]: https://github.com/Athesto/keyboard-layouts/blob/main/windows/README.md
 [linux-guide]: https://github.com/Athesto/keyboard-layouts/blob/main/linux/README.md
 [compatibility-report]: linux/COMPARISON.md
