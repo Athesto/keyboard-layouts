@@ -9,9 +9,9 @@ punctuation on their usual keys.
 
 <div class="platform-icons">
 
-![Windows][icon-windows]
-![macOS][icon-macos]
-![Linux][icon-linux]
+<img src="pictures/icons/windows.svg" alt="Windows" width="18">
+<img src="pictures/icons/macos.svg" alt="macOS" width="18">
+<img src="pictures/icons/linux.svg" alt="Linux" width="18">
 
 </div>
 
@@ -120,9 +120,7 @@ Select your operating system to view the installation instructions.
 
 <details>
 <summary>
-
-#### ![][icon-windows] Windows
-
+  <img src="pictures/icons/windows.svg" alt="" width="18"> Windows
 </summary>
 
 Download and run the MSI installer for your system: **x64** or **x86**.
@@ -151,9 +149,7 @@ For more information, see the [Windows guide][windows-guide].
 
 <details>
 <summary>
-
-#### ![][icon-macos] macOS
-
+  <img src="pictures/icons/macos.svg" alt="" width="18"> macOS
 </summary>
 
 Run the following command in Terminal:
@@ -181,9 +177,7 @@ For manual installation, download the layout file.
 
 <details>
 <summary id="linux-setup">
-
-#### ![][icon-linux] Linux
-
+  <img src="pictures/icons/linux.svg" alt="" width="18"> Linux
 </summary>
 
 The layout is already available through XKB. No additional
@@ -313,9 +307,6 @@ See the [LICENSE][license] file for details.
 [badge-platforms]: https://img.shields.io/badge/Supported%20Platforms-555
 [badge-license]: https://img.shields.io/badge/License-MIT-A31F34
 [badge-stars]: https://img.shields.io/github/stars/Athesto/keyboard-layouts?logo=github&color=gold
-[icon-windows]: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/windows-11.svg
-[icon-macos]: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/apple-light.svg
-[icon-linux]: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/linux.svg
 [stars]: https://github.com/Athesto/keyboard-layouts/stargazers
 
 [keyboard-preview]: pictures/keyboard-preview.svg
