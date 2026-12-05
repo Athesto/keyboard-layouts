@@ -102,7 +102,7 @@ keystrokes through an external application.
 | Platform | Where the layout lives |
 | --- | --- |
 | Windows | The MSI puts the DLL in the system folder and registers it under `HKLM`. |
-| macOS | Input Sources loads the `.keylayout` file from `~/Library/Keyboard Layouts`. |
+| macOS | Input Sources loads the `.keylayout` file from `~/Library/'Keyboard Layouts'`. |
 | Linux | Keyboard settings select the XKB variant `us(altgr-intl)` where available. |
 
 ### Resource usage
@@ -156,16 +156,21 @@ Run the following command in Terminal:
 
 ```sh
 curl --fail --create-dirs -L \
-  --output "$HOME/Library/Keyboard Layouts/us-intl-altgr.keylayout" \
+  --output ~/Library/'Keyboard Layouts'/us-intl-altgr.keylayout \
   https://athesto.github.io/keyboard-layouts/mac/us-intl-altgr.keylayout
 ```
 
-Log out and back in, then add
-**US International — AltGr dead keys** in Input Sources.
+Log out and back in, then open **System Settings → Keyboard → Text Input**,
+click **Edit…** next to **Input Sources**, click **+**, scroll to **Others**
+at the bottom of the language list, select
+**US International — AltGr dead keys**, and click **Add**.
+
+![macOS System Settings visual guide: Keyboard → Text Input → Input Sources → Edit → + → Others → US International — AltGr dead keys][macos-setup-guide]
 
 When updating, switch to ABC before replacing the file.
 
-For manual installation, download the layout file.
+For manual installation, download the layout file and place it in
+`~/Library/Keyboard Layouts` (Finder: `⇧⌘G`).
 
 <div class="download-button">
 
@@ -311,6 +316,7 @@ See the [LICENSE][license] file for details.
 
 [keyboard-preview]: pictures/keyboard-preview.svg
 [keyboard-full]: pictures/us-intl-altgr.png
+[macos-setup-guide]: pictures/macos-setup-guide.svg
 [windows-download]: https://github.com/Athesto/keyboard-layouts/releases
 [mac-download]: https://athesto.github.io/keyboard-layouts/mac/us-intl-altgr.keylayout
 [linux-setup]: #linux-setup

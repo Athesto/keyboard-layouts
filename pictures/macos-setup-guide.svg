@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 265" width="900" height="265" role="img" aria-labelledby="guide-title guide-desc">
+  <title id="guide-title">macOS Input Sources setup guide</title>
+  <desc id="guide-desc">Three steps in macOS System Settings: 1. Open Keyboard, Text Input, click Edit next to Input Sources. 2. Click the plus button. 3. Scroll to Others, select US International — AltGr dead keys, and click Add.</desc>
+  <style>
+    svg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --canvas-bg: #f6f8fa;
+      --card-bg: #f6f8fa;
+      --win-bg: #ffffff;
+      --bar-bg: #eaeef2;
+      --sidebar-bg: #f0f3f6;
+      --border: #d0d7de;
+      --border-strong: #afb8c1;
+      --ink: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-text: #0969da;
+      --accent-soft: #ddf4ff;
+      --highlight: #d97706;
+      --key-bg: #ffffff;
+      --chassis: #e6eaef;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --canvas-bg: #0d1117;
+        --card-bg: #161b22;
+        --win-bg: #18202c;
+        --bar-bg: #11161f;
+        --sidebar-bg: #131922;
+        --border: #30363d;
+        --border-strong: #484f58;
+        --ink: #f0f6fc;
+        --muted: #9da7b3;
+        --accent: #2563eb;
+        --accent-text: #58a6ff;
+        --accent-soft: #1a3354;
+        --highlight: #f59e0b;
+        --key-bg: #263142;
+        --chassis: #0d1117;
+      }
+    }
+
+    .canvas { fill: var(--canvas-bg); stroke: var(--border); stroke-width: 1; }
+    .win { fill: var(--win-bg); stroke: var(--border-strong); stroke-width: 1; }
+    .bar { fill: var(--bar-bg); }
+    .sidebar { fill: var(--sidebar-bg); }
+    .divider { stroke: var(--border); stroke-width: 1; }
+    .box { fill: var(--card-bg); stroke: var(--border); stroke-width: 1; }
+    .btn { fill: var(--win-bg); stroke: var(--border-strong); stroke-width: 1; }
+    .btn-primary { fill: var(--accent); stroke: none; }
+    .target-ring { fill: none; stroke: var(--highlight); stroke-width: 2.2; }
+    .sel { fill: var(--accent); }
+    .sel-soft { fill: var(--accent-soft); }
+    .chassis { fill: var(--chassis); stroke: var(--border); stroke-width: 1; }
+    .key { fill: var(--key-bg); stroke: var(--border); stroke-width: 0.8; }
+
+    .t-title { fill: var(--muted); font-size: 11px; font-weight: 600; }
+    .t-lbl { fill: var(--ink); font-size: 11.5px; font-weight: 700; }
+    .t-item { fill: var(--muted); font-size: 11px; }
+    .t-item-inv { fill: #ffffff; font-size: 11px; font-weight: 600; }
+    .t-ink { fill: var(--ink); font-size: 11px; font-weight: 600; }
+    .t-sub { fill: var(--muted); font-size: 10px; }
+    .t-btn { fill: var(--ink); font-size: 10.5px; font-weight: 600; text-anchor: middle; }
+    .t-btn-inv { fill: #ffffff; font-size: 10.5px; font-weight: 600; text-anchor: middle; }
+    .t-accent { fill: var(--accent-text); font-size: 11px; font-weight: 600; }
+
+    .badge-num { fill: var(--accent-soft); stroke: var(--accent-text); stroke-width: 1; }
+    .t-num { fill: var(--accent-text); font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .t-cap { fill: var(--muted); font-size: 12px; }
+    .t-cap-b { fill: var(--ink); font-weight: 700; }
+  </style>
+
+  <rect class="canvas" x="0.5" y="0.5" width="899" height="264" rx="12"/>
+
+  <!-- STEP 1: System Settings -> Keyboard -> Text Input -> Edit... -->
+  <g transform="translate(14,14)">
+    <rect class="win" width="280" height="190" rx="10"/>
+    <path class="bar" d="M10,0.5 h260 a9.5,9.5 0 0 1 9.5,9.5 v17 h-279 v-17 a9.5,9.5 0 0 1 9.5,-9.5 z"/>
+    <line class="divider" x1="0" y1="27" x2="280" y2="27"/>
+    <circle cx="14" cy="14" r="3.8" fill="#FF5F57"/>
+    <circle cx="26" cy="14" r="3.8" fill="#FEBC2E"/>
+    <circle cx="38" cy="14" r="3.8" fill="#28C840"/>
+    <text class="t-title" x="52" y="18">System Settings</text>
+
+    <!-- Sidebar -->
+    <path class="sidebar" d="M0.5,27.5 h98 v162 h-88 a9.5,9.5 0 0 1 -9.5,-9.5 z"/>
+    <line class="divider" x1="99" y1="27" x2="99" y2="190"/>
+    <text class="t-item" x="14" y="54">…</text>
+    <rect class="sel" x="8" y="64" width="83" height="24" rx="5"/>
+    <text class="t-item-inv" x="16" y="80">Keyboard</text>
+    <text class="t-item" x="16" y="106">Trackpad</text>
+
+    <!-- Main pane -->
+    <text class="t-lbl" x="114" y="76">Text Input</text>
+    <rect class="box" x="114" y="86" width="152" height="46" rx="7"/>
+    <text class="t-ink" x="124" y="106">Input Sources</text>
+    <text class="t-sub" x="124" y="121">ABC</text>
+
+    <rect class="btn" x="210" y="97" width="46" height="24" rx="5"/>
+    <rect class="target-ring" x="207" y="94" width="52" height="30" rx="7"/>
+    <text class="t-btn" x="233" y="113">Edit…</text>
+
+    <!-- Caption -->
+    <circle class="badge-num" cx="11" cy="214" r="10"/>
+    <text class="t-num" x="11" y="218">1</text>
+    <text class="t-cap" x="28" y="217"><tspan class="t-cap-b">Keyboard → Text Input</tspan></text>
+    <text class="t-cap" x="28" y="234">Click <tspan class="t-cap-b">Edit…</tspan> next to Input Sources</text>
+  </g>
+
+  <!-- STEP 2: Input Sources -> + -->
+  <g transform="translate(310,14)">
+    <rect class="win" width="280" height="190" rx="10"/>
+    <path class="bar" d="M10,0.5 h260 a9.5,9.5 0 0 1 9.5,9.5 v17 h-279 v-17 a9.5,9.5 0 0 1 9.5,-9.5 z"/>
+    <line class="divider" x1="0" y1="27" x2="280" y2="27"/>
+    <circle cx="14" cy="14" r="3.8" fill="#FF5F57"/>
+    <circle cx="26" cy="14" r="3.8" fill="#FEBC2E"/>
+    <circle cx="38" cy="14" r="3.8" fill="#28C840"/>
+    <text class="t-title" x="52" y="18">Input Sources</text>
+
+    <!-- Left list -->
+    <line class="divider" x1="118" y1="27" x2="118" y2="190"/>
+    <rect class="sel-soft" x="8" y="36" width="102" height="26" rx="5"/>
+    <text class="t-accent" x="18" y="53">ABC</text>
+
+    <path class="bar" d="M0.5,156 h117 v33.5 h-107.5 a9.5,9.5 0 0 1 -9.5,-9.5 z"/>
+    <line class="divider" x1="0" y1="156" x2="118" y2="156"/>
+    <rect class="btn" x="12" y="162" width="22" height="22" rx="5"/>
+    <rect class="target-ring" x="9" y="159" width="28" height="28" rx="7"/>
+    <text class="t-btn" x="23" y="177">+</text>
+    <rect class="btn" x="40" y="162" width="22" height="22" rx="5"/>
+    <text class="t-btn" x="51" y="177">−</text>
+
+    <!-- Mini keyboard preview -->
+    <rect class="chassis" x="132" y="64" width="134" height="58" rx="6"/>
+    <g transform="translate(139,72)">
+      <rect class="key" x="0" y="0" width="17" height="12" rx="2"/>
+      <rect class="key" x="20" y="0" width="17" height="12" rx="2"/>
+      <rect class="key" x="40" y="0" width="17" height="12" rx="2"/>
+      <rect class="key" x="60" y="0" width="17" height="12" rx="2"/>
+      <rect class="key" x="80" y="0" width="17" height="12" rx="2"/>
+      <rect class="key" x="100" y="0" width="20" height="12" rx="2"/>
+      <rect class="key" x="0" y="15" width="20" height="12" rx="2"/>
+      <rect class="key" x="23" y="15" width="17" height="12" rx="2"/>
+      <rect class="key" x="43" y="15" width="17" height="12" rx="2"/>
+      <rect class="key" x="63" y="15" width="17" height="12" rx="2"/>
+      <rect class="key" x="83" y="15" width="17" height="12" rx="2"/>
+      <rect class="key" x="103" y="15" width="17" height="12" rx="2"/>
+      <rect class="key" x="0" y="30" width="26" height="12" rx="2"/>
+      <rect class="key" x="29" y="30" width="60" height="12" rx="2"/>
+      <rect class="key" x="92" y="30" width="28" height="12" rx="2"/>
+    </g>
+
+    <rect class="btn-primary" x="218" y="158" width="48" height="22" rx="5"/>
+    <text class="t-btn-inv" x="242" y="173">Done</text>
+
+    <!-- Caption -->
+    <circle class="badge-num" cx="11" cy="214" r="10"/>
+    <text class="t-num" x="11" y="218">2</text>
+    <text class="t-cap" x="28" y="217">Click <tspan class="t-cap-b">+</tspan> at the bottom-left</text>
+    <text class="t-cap" x="28" y="234">to add a new input source</text>
+  </g>
+
+  <!-- STEP 3: Others -> US International — AltGr dead keys -> Add -->
+  <g transform="translate(606,14)">
+    <rect class="win" width="280" height="190" rx="10"/>
+    <path class="bar" d="M10,0.5 h260 a9.5,9.5 0 0 1 9.5,9.5 v17 h-279 v-17 a9.5,9.5 0 0 1 9.5,-9.5 z"/>
+    <line class="divider" x1="0" y1="27" x2="280" y2="27"/>
+    <circle cx="14" cy="14" r="3.8" fill="#FF5F57"/>
+    <circle cx="26" cy="14" r="3.8" fill="#FEBC2E"/>
+    <circle cx="38" cy="14" r="3.8" fill="#28C840"/>
+    <text class="t-title" x="52" y="18">Add Input Source</text>
+
+    <!-- Language list (left) -->
+    <rect class="sidebar" x="0.5" y="27.5" width="98" height="126.5"/>
+    <line class="divider" x1="99" y1="27" x2="99" y2="154"/>
+    <text class="t-item" x="16" y="76">English</text>
+    <text class="t-item" x="16" y="100">…</text>
+    <rect class="sel" x="8" y="114" width="83" height="24" rx="5"/>
+    <text class="t-item-inv" x="16" y="130">Others</text>
+
+    <!-- Layout list (right) -->
+    <rect class="sel" x="108" y="38" width="162" height="36" rx="5"/>
+    <text class="t-item-inv" x="116" y="53">US International —</text>
+    <text class="t-item-inv" x="116" y="67">AltGr dead keys</text>
+
+    <!-- Bottom bar -->
+    <path class="bar" d="M0.5,154 h279 v26 a9.5,9.5 0 0 1 -9.5,9.5 h-260 a9.5,9.5 0 0 1 -9.5,-9.5 z"/>
+    <line class="divider" x1="0" y1="154" x2="280" y2="154"/>
+    <rect class="btn" x="158" y="161" width="52" height="22" rx="5"/>
+    <text class="t-btn" x="184" y="176">Cancel</text>
+    <rect class="btn-primary" x="218" y="161" width="48" height="22" rx="5"/>
+    <rect class="target-ring" x="215" y="158" width="54" height="28" rx="7"/>
+    <text class="t-btn-inv" x="242" y="176">Add</text>
+
+    <!-- Caption -->
+    <circle class="badge-num" cx="11" cy="214" r="10"/>
+    <text class="t-num" x="11" y="218">3</text>
+    <text class="t-cap" x="28" y="217">Scroll to <tspan class="t-cap-b">Others</tspan>, pick</text>
+    <text class="t-cap" x="28" y="234"><tspan class="t-cap-b">US International</tspan> and click <tspan class="t-cap-b">Add</tspan></text>
+  </g>
+</svg>

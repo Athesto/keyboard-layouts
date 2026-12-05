@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F1EC">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1116">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090C11">
   <title>Accents on a US Keyboard — US International AltGr Dead Keys</title>
   <meta name="description" content="Type ñ, é, ç, and ¿ natively on Windows, macOS, and Linux using a standard US keyboard — while quotes and punctuation stay instant on their usual keys.">
   <meta property="og:title" content="Accents on a US Keyboard — US International AltGr Dead Keys">
@@ -39,11 +39,16 @@
 
       /* Light theme: Matte PBT keycap & technical layout spec sheet */
       --bg: #F2F1EC;
-      --bg-subtle: #EAE8E0;
+      --bg-subtle: #E7E5DC;
+      --header-bg: rgba(242, 241, 236, 0.92);
       --surface: #FFFFFF;
       --surface-muted: #F7F6F2;
+      --pill-active-bg: #FFFFFF;
+      --pill-active-border: rgba(20, 22, 25, 0.10);
+      --card-shadow: 0 1px 2px rgba(20, 22, 25, 0.04);
       --chassis: #DFDDD4;
       --chassis-border: rgba(20, 22, 25, 0.14);
+      --chassis-shadow: inset 0 1px 3px rgba(20, 22, 25, 0.06);
 
       --ink: #141619;
       --ink-secondary: #484E59;
@@ -55,6 +60,7 @@
       /* Semantic keycap sub-legend colors (zero violet/lavender) */
       --altgr: #0B5ED7;
       --altgr-hover: #094FB6;
+      --accent-fill: #0B5ED7;
       --altgr-soft: rgba(11, 94, 215, 0.10);
       --altgr-border: rgba(11, 94, 215, 0.34);
 
@@ -79,6 +85,8 @@
       --code-bg: #181B20;
       --code-ink: #EEF2F7;
       --code-border: rgba(255, 255, 255, 0.10);
+      --inline-code-bg: #ECEAE2;
+      --inline-code-border: rgba(20, 22, 25, 0.16);
 
       --selection-bg: rgba(11, 94, 215, 0.18);
       --focus-ring: #0B5ED7;
@@ -91,46 +99,54 @@
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0E1116;
-        --bg-subtle: #141820;
-        --surface: #161B23;
-        --surface-muted: #1B212B;
-        --chassis: #090B0F;
-        --chassis-border: rgba(237, 240, 245, 0.11);
+        --bg: #090C11;
+        --bg-subtle: #11161F;
+        --header-bg: rgba(13, 18, 26, 0.92);
+        --surface: #18202C;
+        --surface-muted: #202A3A;
+        --pill-active-bg: #2A374C;
+        --pill-active-border: rgba(237, 240, 245, 0.22);
+        --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        --chassis: #0D1118;
+        --chassis-border: rgba(237, 240, 245, 0.14);
+        --chassis-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.48);
 
-        --ink: #EDF0F5;
-        --ink-secondary: #B2BAC8;
-        --ink-muted: #8C96A8;
+        --ink: #F2F5FA;
+        --ink-secondary: #C2CAD8;
+        --ink-muted: #93A0B4;
 
-        --border: rgba(237, 240, 245, 0.11);
-        --border-strong: rgba(237, 240, 245, 0.22);
+        --border: rgba(237, 240, 245, 0.15);
+        --border-strong: rgba(237, 240, 245, 0.28);
 
         --altgr: #58A6FF;
         --altgr-hover: #79B8FF;
-        --altgr-soft: rgba(88, 166, 255, 0.14);
-        --altgr-border: rgba(88, 166, 255, 0.42);
+        --accent-fill: #2563EB;
+        --altgr-soft: rgba(88, 166, 255, 0.16);
+        --altgr-border: rgba(88, 166, 255, 0.48);
 
         --shift-altgr: #F59E0B;
-        --shift-altgr-soft: rgba(245, 158, 11, 0.14);
-        --shift-altgr-border: rgba(245, 158, 11, 0.44);
+        --shift-altgr-soft: rgba(245, 158, 11, 0.16);
+        --shift-altgr-border: rgba(245, 158, 11, 0.48);
 
         --dead: #2DD4BF;
-        --dead-soft: rgba(45, 212, 191, 0.14);
-        --dead-border: rgba(45, 212, 191, 0.44);
+        --dead-soft: rgba(45, 212, 191, 0.16);
+        --dead-border: rgba(45, 212, 191, 0.48);
 
-        --warn-bg: rgba(245, 158, 11, 0.08);
-        --warn-border: rgba(245, 158, 11, 0.30);
+        --warn-bg: rgba(245, 158, 11, 0.11);
+        --warn-border: rgba(245, 158, 11, 0.36);
         --warn-ink: #FCD34D;
 
-        --key-bg: #1E242E;
-        --key-mod-bg: #151A22;
-        --key-border: rgba(237, 240, 245, 0.13);
-        --key-lip: #05070A;
-        --key-active-bg: #172B47;
+        --key-bg: #263142;
+        --key-mod-bg: #1B2331;
+        --key-border: rgba(237, 240, 245, 0.18);
+        --key-lip: #05070B;
+        --key-active-bg: #1A3354;
 
-        --code-bg: #0A0D12;
+        --code-bg: #0B0F16;
         --code-ink: #E6EDF3;
-        --code-border: rgba(237, 240, 245, 0.12);
+        --code-border: rgba(237, 240, 245, 0.18);
+        --inline-code-bg: #263245;
+        --inline-code-border: rgba(237, 240, 245, 0.22);
 
         --selection-bg: rgba(88, 166, 255, 0.28);
         --focus-ring: #58A6FF;
@@ -139,46 +155,54 @@
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0E1116;
-      --bg-subtle: #141820;
-      --surface: #161B23;
-      --surface-muted: #1B212B;
-      --chassis: #090B0F;
-      --chassis-border: rgba(237, 240, 245, 0.11);
+      --bg: #090C11;
+      --bg-subtle: #11161F;
+      --header-bg: rgba(13, 18, 26, 0.92);
+      --surface: #18202C;
+      --surface-muted: #202A3A;
+      --pill-active-bg: #2A374C;
+      --pill-active-border: rgba(237, 240, 245, 0.22);
+      --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --chassis: #0D1118;
+      --chassis-border: rgba(237, 240, 245, 0.14);
+      --chassis-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.48);
 
-      --ink: #EDF0F5;
-      --ink-secondary: #B2BAC8;
-      --ink-muted: #8C96A8;
+      --ink: #F2F5FA;
+      --ink-secondary: #C2CAD8;
+      --ink-muted: #93A0B4;
 
-      --border: rgba(237, 240, 245, 0.11);
-      --border-strong: rgba(237, 240, 245, 0.22);
+      --border: rgba(237, 240, 245, 0.15);
+      --border-strong: rgba(237, 240, 245, 0.28);
 
       --altgr: #58A6FF;
       --altgr-hover: #79B8FF;
-      --altgr-soft: rgba(88, 166, 255, 0.14);
-      --altgr-border: rgba(88, 166, 255, 0.42);
+      --accent-fill: #2563EB;
+      --altgr-soft: rgba(88, 166, 255, 0.16);
+      --altgr-border: rgba(88, 166, 255, 0.48);
 
       --shift-altgr: #F59E0B;
-      --shift-altgr-soft: rgba(245, 158, 11, 0.14);
-      --shift-altgr-border: rgba(245, 158, 11, 0.44);
+      --shift-altgr-soft: rgba(245, 158, 11, 0.16);
+      --shift-altgr-border: rgba(245, 158, 11, 0.48);
 
       --dead: #2DD4BF;
-      --dead-soft: rgba(45, 212, 191, 0.14);
-      --dead-border: rgba(45, 212, 191, 0.44);
+      --dead-soft: rgba(45, 212, 191, 0.16);
+      --dead-border: rgba(45, 212, 191, 0.48);
 
-      --warn-bg: rgba(245, 158, 11, 0.08);
-      --warn-border: rgba(245, 158, 11, 0.30);
+      --warn-bg: rgba(245, 158, 11, 0.11);
+      --warn-border: rgba(245, 158, 11, 0.36);
       --warn-ink: #FCD34D;
 
-      --key-bg: #1E242E;
-      --key-mod-bg: #151A22;
-      --key-border: rgba(237, 240, 245, 0.13);
-      --key-lip: #05070A;
-      --key-active-bg: #172B47;
+      --key-bg: #263142;
+      --key-mod-bg: #1B2331;
+      --key-border: rgba(237, 240, 245, 0.18);
+      --key-lip: #05070B;
+      --key-active-bg: #1A3354;
 
-      --code-bg: #0A0D12;
+      --code-bg: #0B0F16;
       --code-ink: #E6EDF3;
-      --code-border: rgba(237, 240, 245, 0.12);
+      --code-border: rgba(237, 240, 245, 0.18);
+      --inline-code-bg: #263245;
+      --inline-code-border: rgba(237, 240, 245, 0.22);
 
       --selection-bg: rgba(88, 166, 255, 0.28);
       --focus-ring: #58A6FF;
@@ -307,7 +331,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: var(--bg);
+      background-color: var(--header-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top, 0px);
     }
@@ -415,9 +441,9 @@
     }
 
     .lang-btn[aria-pressed="true"] {
-      background: var(--surface);
+      background: var(--pill-active-bg);
       color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), inset 0 0 0 1px var(--pill-active-border);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -452,6 +478,34 @@
         border-color: var(--border-strong);
         background: var(--surface-muted);
       }
+      .icon-link:hover .gh-stars {
+        color: var(--ink);
+      }
+    }
+
+    .gh-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 2px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      line-height: 1;
+      transition: color 140ms ease;
+    }
+
+    .gh-stars[hidden] {
+      display: none;
+    }
+
+    .gh-star-icon {
+      color: var(--shift-altgr);
+      flex-shrink: 0;
     }
 
     .theme-btn {
@@ -503,7 +557,7 @@
     }
 
     @media (max-width: 520px) {
-      .icon-link span, .theme-btn span {
+      .icon-link .icon-link-label, .icon-link .gh-stars, .theme-btn span {
         display: none;
       }
       .header-inner {
@@ -562,6 +616,16 @@
       margin: 0;
       color: var(--ink-secondary);
       max-width: 68ch;
+    }
+
+    :not(pre) > code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--inline-code-bg);
+      border: 1px solid var(--inline-code-border);
+      color: var(--ink);
     }
 
     .tabular {
@@ -730,6 +794,36 @@
       gap: 6px;
     }
 
+    .hero-meta-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 140ms ease;
+    }
+
+    .hero-meta-stars[hidden] {
+      display: none;
+    }
+
+    .hero-meta-stars-count {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      transition: color 140ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hero-meta-stars:hover,
+      .hero-meta-stars:hover .hero-meta-stars-count {
+        color: var(--altgr);
+      }
+    }
+
     @media (max-width: 960px) {
       .hero-top {
         grid-template-columns: minmax(0, 1fr);
@@ -788,6 +882,7 @@
       border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
       overflow: hidden;
       min-width: 0;
       max-width: 100%;
@@ -864,9 +959,9 @@
 
     .seg-btn[aria-pressed="true"],
     .seg-btn[aria-selected="true"] {
-      background: var(--surface);
+      background: var(--pill-active-bg);
       color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), inset 0 0 0 1px var(--pill-active-border);
     }
 
     .seg-dot {
@@ -910,6 +1005,7 @@
     /* Recessed Keyboard Chassis */
     .kb-chassis-scroll {
       background: var(--chassis);
+      box-shadow: var(--chassis-shadow);
       padding: 13px 16px;
       overflow-x: auto;
       overscroll-behavior-x: contain;
@@ -937,7 +1033,23 @@
     .kb-row-2 { grid-template-columns: 7fr repeat(11, 4fr) 9fr; }
     .kb-row-3 { grid-template-columns: 9fr repeat(10, 4fr) 11fr; }
     .kb-row-4 { grid-template-columns: 5fr 5fr 5fr 25fr 6fr 5fr 4fr 5fr; }
-    .kb-board[data-mod-style="option"] .kb-row-4 { grid-template-columns: 4fr 5fr 6fr 6fr 22fr 6fr 6fr 5fr; }
+    .kb-board[data-mod-style="option"] .kb-row-4 { grid-template-columns: 9fr repeat(10, 4fr) 11fr; }
+    .kb-mac-left, .kb-mac-right, .kb-mac-arrows {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+    .kb-mac-left { grid-column: span 3; grid-template-columns: repeat(3, minmax(0, 1fr)) 1.25fr; }
+    .kb-mac-left + .keycap { grid-column: span 5; }
+    .kb-mac-right { grid-column: span 4; grid-template-columns: 5fr 4fr 12fr; }
+    .kb-mac-arrows {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 3px 6px;
+    }
+    .kb-mac-arrows .keycap { height: auto; min-height: 0; padding: 0; }
+    .kb-mac-arrows .keycap:first-child { grid-column: 2; }
+    .kb-mac-arrows .keycap:not(:first-child) { grid-row: 2; }
 
     .keycap {
       position: relative;
@@ -1387,6 +1499,7 @@
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
       border-radius: var(--radius-md);
       padding: clamp(18px, 2.5vw, 26px);
       min-width: 0;
@@ -1522,6 +1635,7 @@
     .compare-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
       border-radius: var(--radius-md);
       padding: clamp(18px, 2.5vw, 24px);
       display: flex;
@@ -1592,6 +1706,7 @@
     .spec-item {
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
       border-radius: var(--radius-md);
       padding: 16px 18px;
     }
@@ -1648,14 +1763,15 @@
     }
 
     .os-tab[aria-selected="true"] {
-      background: var(--surface);
+      background: var(--pill-active-bg);
       color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), inset 0 0 0 1px var(--pill-active-border);
     }
 
     .os-panel {
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
       border-radius: var(--radius-md);
       padding: clamp(20px, 3vw, 32px);
     }
@@ -1841,6 +1957,11 @@
       font-weight: 600;
     }
 
+    .callout code {
+      font-size: 0.82em;
+      white-space: nowrap;
+    }
+
     .kv-table {
       width: 100%;
       border-collapse: collapse;
@@ -1873,12 +1994,401 @@
       color: var(--ink);
     }
 
+    /* macOS System Settings visual walkthrough */
+    .mac-guide {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mac-guide-head h3 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .mac-guide-head p {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .mac-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .mac-guide-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .mac-shot {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mac-win {
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 184px;
+      font-family: -apple-system, BlinkMacSystemFont, var(--font-body);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .mac-win-bar {
+      height: 26px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .mac-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mac-dots i {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .mac-dots i:nth-child(1) { background: #FF5F57; }
+    .mac-dots i:nth-child(2) { background: #FEBC2E; }
+    .mac-dots i:nth-child(3) { background: #28C840; }
+
+    .mac-win-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mac-win-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+    }
+
+    .mac-sidebar {
+      width: 38%;
+      padding: 8px 6px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .mac-side-item {
+      padding: 4px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mac-side-item.is-selected {
+      background: var(--accent-fill);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .mac-pane {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mac-group-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mac-row-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .mac-row-text {
+      min-width: 0;
+    }
+
+    .mac-row-name {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mac-row-sub {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .mac-ui-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mac-ui-btn.is-primary {
+      background: var(--accent-fill);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .mac-ui-btn.is-target,
+    .mac-plus-btn.is-target {
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--shift-altgr);
+    }
+
+    .mac-list-pane {
+      width: 44%;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .mac-list-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      margin: 6px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .mac-list-row.is-selected {
+      background: var(--altgr-soft);
+      color: var(--altgr);
+    }
+
+    .mac-badge {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid currentColor;
+      line-height: 1.2;
+    }
+
+    .mac-list-foot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .mac-plus-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .mac-sheet-pane {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mac-mini-kb {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      padding: 8px;
+      border-radius: 6px;
+      background: var(--chassis);
+      border: 1px solid var(--border);
+      margin-block: auto;
+    }
+
+    .mac-mini-kb span {
+      height: 11px;
+      border-radius: 2px;
+      background: var(--key-bg);
+      border: 1px solid var(--key-border);
+    }
+
+    .mac-win-body.is-picker {
+      flex-direction: column;
+    }
+
+    .mac-picker-cols {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      background: var(--surface);
+    }
+
+    .mac-picker-langs {
+      padding: 6px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .mac-lang-row {
+      padding: 4px 7px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mac-picker-layouts {
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .mac-layout-row {
+      padding: 5px 7px;
+      border-radius: 5px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .mac-lang-row.is-target-row,
+    .mac-layout-row.is-target-row {
+      background: var(--accent-fill);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .mac-sheet-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      padding: 7px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .mac-sheet-pane .mac-sheet-foot {
+      padding: 0;
+      border-top: 0;
+      background: transparent;
+    }
+
+    .mac-shot figcaption {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .mac-shot figcaption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .mac-shot-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--altgr-soft);
+      border: 1px solid var(--altgr-border);
+      color: var(--altgr);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
     /* ============================================================
        HOW IT WORKS & COMPATIBILITY
     ============================================================ */
     .arch-table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
       border-radius: var(--radius-md);
       overflow-x: auto;
     }
@@ -1921,12 +2431,7 @@
     }
 
     .arch-table code {
-      font-family: var(--font-mono);
-      font-size: 0.85em;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: var(--bg-subtle);
-      color: var(--ink);
+      white-space: nowrap;
     }
 
     .compat-row {
@@ -2121,11 +2626,17 @@
           <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false" lang="pt">PT</button>
           <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
         </div>
-        <a class="icon-link" href="https://github.com/Athesto/keyboard-layouts" target="_blank" rel="noopener" aria-label="GitHub repository">
+        <a id="gh-repo-link" class="icon-link" href="https://github.com/Athesto/keyboard-layouts" target="_blank" rel="noopener" aria-label="GitHub repository">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
           </svg>
-          <span>GitHub</span>
+          <span class="icon-link-label">GitHub</span>
+          <span class="gh-stars" data-gh-stars hidden>
+            <svg class="gh-star-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.51L12 17.3l-5.84 3.08 1.11-6.51-4.72-4.6 6.53-.95L12 2.4z"/>
+            </svg>
+            <span data-gh-stars-count></span>
+          </span>
         </a>
         <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme" title="Switch color theme">
           <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2169,6 +2680,13 @@
               </span>
               <span data-i18n="hero.nativeTag">Native OS layout, zero background apps</span>
               <a href="https://github.com/Athesto/keyboard-layouts/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="hero.license">MIT License</a>
+              <a class="hero-meta-stars" href="https://github.com/Athesto/keyboard-layouts/stargazers" target="_blank" rel="noopener" data-gh-stars hidden>
+                <svg class="gh-star-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.51L12 17.3l-5.84 3.08 1.11-6.51-4.72-4.6 6.53-.95L12 2.4z"/>
+                </svg>
+                <span class="hero-meta-stars-count" data-gh-stars-count></span>
+                <span data-gh-stars-label>stars</span>
+              </a>
             </div>
           </div>
         </div>
@@ -2513,12 +3031,12 @@
                   </button>
                 </div>
                 <pre><code id="mac-curl-cmd">curl --fail --create-dirs -L \
-  --output "$HOME/Library/Keyboard Layouts/us-intl-altgr.keylayout" \
+  --output ~/Library/'Keyboard Layouts'/us-intl-altgr.keylayout \
   https://athesto.github.io/keyboard-layouts/mac/us-intl-altgr.keylayout</code></pre>
               </div>
               <ol class="step-list">
                 <li><span data-i18n-html="install.macStep1">Run the command above in Terminal to install the <code>.keylayout</code> file into your user library.</span></li>
-                <li><span data-i18n-html="install.macStep2">Log out and back in, then add <strong>US International — AltGr dead keys</strong> in <strong>System Settings → Keyboard → Input Sources</strong>.</span></li>
+                <li><span data-i18n-html="install.macStep2">Log out and back in, then open <strong>System Settings → Keyboard → Text Input</strong>, click <strong>Edit…</strong> next to <strong>Input Sources</strong>, click <strong>+</strong>, scroll to <strong>Others</strong> at the bottom of the list, select <strong>US International — AltGr dead keys</strong>, and click <strong>Add</strong>.</span></li>
                 <li><span data-i18n-html="install.macStep3">Use the <strong>Option</strong> key in place of AltGr for all accented letters and dead keys.</span></li>
               </ol>
             </div>
@@ -2528,12 +3046,114 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 <span data-i18n="install.macManualTitle">Manual download &amp; updates</span>
               </div>
-              <p style="margin-bottom: 14px;" data-i18n-html="install.macManualBody">Prefer manual installation? Download the layout file and place it in <code>~/Library/Keyboard Layouts</code>.</p>
+              <p style="margin-bottom: 14px;" data-i18n-html="install.macManualBody">Prefer manual installation? Download the file and move it to <code>~/Library/Keyboard Layouts</code> via Finder (<code>⇧⌘G</code>).</p>
               <a class="btn btn-secondary" href="./mac/us-intl-altgr.keylayout" download style="width: 100%; margin-bottom: 12px;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span data-i18n="install.macManualBtn">Download macOS layout file</span>
               </a>
               <p style="font-size: 0.82rem;" data-i18n-html="install.macUpdateNote">When updating an existing install, switch to <strong>ABC</strong> before replacing the file.</p>
+            </div>
+          </div>
+
+          <div class="mac-guide" aria-label="Visual guide for adding the keyboard layout on macOS">
+            <div class="mac-guide-head">
+              <h3 data-i18n="install.macVisualTitle">Visual guide: where to find it in System Settings</h3>
+              <p data-i18n-html="install.macVisualSubtitle">Custom <code>.keylayout</code> files appear under <strong>Others</strong> at the bottom of the language list, not under English.</p>
+            </div>
+            <div class="mac-guide-grid">
+              <figure class="mac-shot">
+                <div class="mac-win" aria-hidden="true">
+                  <div class="mac-win-bar">
+                    <span class="mac-dots"><i></i><i></i><i></i></span>
+                    <span class="mac-win-title" data-i18n="install.macUiSettings">System Settings</span>
+                  </div>
+                  <div class="mac-win-body">
+                    <div class="mac-sidebar">
+                      <div class="mac-side-item">…</div>
+                      <div class="mac-side-item is-selected" data-i18n="install.macUiKeyboard">Keyboard</div>
+                      <div class="mac-side-item">Trackpad</div>
+                    </div>
+                    <div class="mac-pane">
+                      <div class="mac-group-lbl" data-i18n="install.macUiTextInput">Text Input</div>
+                      <div class="mac-row-box">
+                        <div class="mac-row-text">
+                          <span class="mac-row-name" data-i18n="install.macUiInputSources">Input Sources</span>
+                          <span class="mac-row-sub">ABC</span>
+                        </div>
+                        <span class="mac-ui-btn is-target" data-i18n="install.macUiEdit">Edit…</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>
+                  <span class="mac-shot-num">1</span>
+                  <span data-i18n-html="install.macShot1">Open <strong>Keyboard → Text Input</strong> and click <strong>Edit…</strong> next to Input Sources.</span>
+                </figcaption>
+              </figure>
+
+              <figure class="mac-shot">
+                <div class="mac-win" aria-hidden="true">
+                  <div class="mac-win-bar">
+                    <span class="mac-dots"><i></i><i></i><i></i></span>
+                    <span class="mac-win-title" data-i18n="install.macUiInputSources">Input Sources</span>
+                  </div>
+                  <div class="mac-win-body">
+                    <div class="mac-list-pane">
+                      <div class="mac-list-row is-selected">
+                        <span class="mac-badge">ABC</span>
+                        <span>ABC</span>
+                      </div>
+                      <div class="mac-list-foot">
+                        <span class="mac-plus-btn is-target">+</span>
+                        <span class="mac-plus-btn">−</span>
+                      </div>
+                    </div>
+                    <div class="mac-sheet-pane">
+                      <div class="mac-mini-kb">
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                      </div>
+                      <div class="mac-sheet-foot">
+                        <span class="mac-ui-btn is-primary" data-i18n="install.macUiDone">Done</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>
+                  <span class="mac-shot-num">2</span>
+                  <span data-i18n-html="install.macShot2">Click the <strong>+</strong> button at the bottom-left to add a new input source.</span>
+                </figcaption>
+              </figure>
+
+              <figure class="mac-shot">
+                <div class="mac-win" aria-hidden="true">
+                  <div class="mac-win-bar">
+                    <span class="mac-dots"><i></i><i></i><i></i></span>
+                    <span class="mac-win-title" data-i18n="install.macUiAddSource">Add Input Source</span>
+                  </div>
+                  <div class="mac-win-body is-picker">
+                    <div class="mac-picker-cols">
+                      <div class="mac-picker-langs">
+                        <div class="mac-lang-row">English</div>
+                        <div class="mac-lang-row">…</div>
+                        <div class="mac-lang-row is-target-row" data-i18n="install.macUiOthers">Others</div>
+                      </div>
+                      <div class="mac-picker-layouts">
+                        <div class="mac-layout-row is-target-row">US International — AltGr dead keys</div>
+                      </div>
+                    </div>
+                    <div class="mac-sheet-foot">
+                      <span class="mac-ui-btn" data-i18n="install.macUiCancel">Cancel</span>
+                      <span class="mac-ui-btn is-primary is-target" data-i18n="install.macUiAdd">Add</span>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>
+                  <span class="mac-shot-num">3</span>
+                  <span data-i18n-html="install.macShot3">Scroll to <strong>Others</strong>, select <strong>US International — AltGr dead keys</strong>, and click <strong>Add</strong>.</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -2618,7 +3238,7 @@
                     <span>macOS</span>
                   </span>
                 </td>
-                <td data-i18n-html="how.macRow">Input Sources loads the <code>.keylayout</code> XML file directly from <code>~/Library/Keyboard Layouts</code>.</td>
+                <td data-i18n-html="how.macRow">Input Sources loads the <code>.keylayout</code> XML file directly from <code>~/Library/'Keyboard Layouts'</code>.</td>
               </tr>
               <tr>
                 <td>
@@ -2819,7 +3439,7 @@
       function updateMetaThemeColor(mode) {
         const metas = document.querySelectorAll('meta[name="theme-color"]');
         const lightColor = '#F2F1EC';
-        const darkColor = '#0E1116';
+        const darkColor = '#090C11';
         metas.forEach((m) => {
           const media = m.getAttribute('media') || '';
           if (mode === 'light') m.setAttribute('content', lightColor);
@@ -2968,12 +3588,11 @@
       const MAC_BOTTOM_ROW = [
         { mod: 'static', label: 'Fn' },
         { mod: 'static', label: 'Ctrl' },
-        { mod: 'altgr', label: 'Option ⌥' },
+        { mod: 'altgr', label: 'Opt ⌥' },
         { mod: 'static', label: '⌘' },
         { xkb: 'SPCE', code: 'Space', label: 'Space', s: [' ', ' ', ' ', ' '], isSpace: true },
         { mod: 'static', label: '⌘' },
-        { mod: 'altgr', label: 'Option ⌥' },
-        { mod: 'static', label: 'Ctrl' }
+        { mod: 'altgr', label: 'Opt ⌥' }
       ];
 
       const keyByCode = new Map();
@@ -3150,7 +3769,16 @@
           const rowEl = document.createElement('div');
           rowEl.className = `kb-row kb-row-${rIdx}`;
 
-          row.forEach((k) => {
+          const isMacBottom = row === MAC_BOTTOM_ROW;
+          const left = isMacBottom ? document.createElement('div') : null;
+          const right = isMacBottom ? document.createElement('div') : null;
+          if (isMacBottom) {
+            left.className = 'kb-mac-left';
+            right.className = 'kb-mac-right';
+            rowEl.append(left);
+          }
+
+          row.forEach((k, keyIndex) => {
             const btn = document.createElement('button');
             btn.type = 'button';
 
@@ -3293,8 +3921,26 @@
               });
             }
 
-            rowEl.appendChild(btn);
+            if (isMacBottom && !k.isSpace) {
+              (keyIndex < 4 ? left : right).append(btn);
+            } else {
+              rowEl.append(btn);
+            }
           });
+
+          if (isMacBottom) {
+            const arrows = document.createElement('div');
+            arrows.className = 'kb-mac-arrows';
+            arrows.setAttribute('aria-hidden', 'true');
+            for (const symbol of ['↑', '←', '↓', '→']) {
+              const cap = document.createElement('span');
+              cap.className = 'keycap is-mod is-static';
+              cap.textContent = symbol;
+              arrows.append(cap);
+            }
+            right.append(arrows);
+            rowEl.append(right);
+          }
 
           frag.appendChild(rowEl);
         });
@@ -3563,7 +4209,8 @@
           if (!codeEl) return;
           clearTimeout(resetTimer);
           try {
-            await navigator.clipboard.writeText(codeEl.textContent.trim());
+            const singleLineCmd = codeEl.textContent.replace(/\\\r?\n\s*/g, ' ').trim();
+            await navigator.clipboard.writeText(singleLineCmd);
             setLabel(t('install.copied', 'Copied'));
           } catch {
             const range = document.createRange();
@@ -3578,7 +4225,91 @@
       });
 
       // ============================================================
-      // 6. LANGUAGE SWITCHER (loads ./locales/{en,es,pt}.json)
+      // 6. GITHUB STARS COUNTER (live GitHub API + 15m localStorage cache)
+      // ============================================================
+      const GH_REPO = 'Athesto/keyboard-layouts';
+      const GH_STARS_CACHE_KEY = `gh-stars:${GH_REPO}`;
+      const GH_STARS_TTL_MS = 15 * 60 * 1000;
+      const ghRepoLink = document.getElementById('gh-repo-link');
+      const ghStarWraps = Array.from(document.querySelectorAll('[data-gh-stars]'));
+      const ghStarCounts = Array.from(document.querySelectorAll('[data-gh-stars-count]'));
+      const ghStarLabels = Array.from(document.querySelectorAll('[data-gh-stars-label]'));
+      let ghStarsCount = null;
+
+      function formatStarCount(n) {
+        if (n >= 1000) {
+          return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+        }
+        return String(n);
+      }
+
+      function renderGitHubStars() {
+        if (typeof ghStarsCount !== 'number' || !Number.isFinite(ghStarsCount) || ghStarsCount < 0) {
+          return;
+        }
+        const compact = formatStarCount(ghStarsCount);
+        const exact = ghStarsCount.toLocaleString(currentLang || 'en');
+        const unit = ghStarsCount === 1
+          ? t('hero.starOne', 'star')
+          : t('hero.starOther', 'stars');
+        const ariaText = t('hero.starsAria', 'GitHub repository — {count} {label}')
+          .replace('{count}', exact)
+          .replace('{label}', unit);
+
+        ghStarCounts.forEach((el) => { el.textContent = compact; });
+        ghStarLabels.forEach((el) => { el.textContent = unit; });
+        ghStarWraps.forEach((el) => {
+          el.hidden = false;
+          el.title = `${exact} ${unit}`;
+        });
+        if (ghRepoLink) {
+          ghRepoLink.setAttribute('aria-label', ariaText);
+        }
+      }
+
+      function loadGitHubStars() {
+        let cached = null;
+        try {
+          const raw = localStorage.getItem(GH_STARS_CACHE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.count === 'number' && typeof parsed.ts === 'number') {
+              cached = parsed;
+            }
+          }
+        } catch {}
+
+        if (cached) {
+          ghStarsCount = cached.count;
+          renderGitHubStars();
+          if (Date.now() - cached.ts < GH_STARS_TTL_MS) {
+            return;
+          }
+        }
+
+        fetch(`https://api.github.com/repos/${GH_REPO}`, {
+          headers: { Accept: 'application/vnd.github+json' }
+        })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data && typeof data.stargazers_count === 'number') {
+              ghStarsCount = data.stargazers_count;
+              renderGitHubStars();
+              try {
+                localStorage.setItem(GH_STARS_CACHE_KEY, JSON.stringify({
+                  count: ghStarsCount,
+                  ts: Date.now()
+                }));
+              } catch {}
+            }
+          })
+          .catch(() => {});
+      }
+
+      loadGitHubStars();
+
+      // ============================================================
+      // 7. LANGUAGE SWITCHER (loads ./locales/{en,es,pt,fr}.json)
       // ============================================================
       const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
 
@@ -3612,6 +4343,7 @@
         syncModLabels();
         bindJumpLinks();
         applyTheme(currentTheme);
+        renderGitHubStars();
         if (armedDeadKey) setArmedDead(armedDeadKey);
         else renderBoard();
         updateInspector(lastInspectedKey || keyByXkb.get('AC01'));
